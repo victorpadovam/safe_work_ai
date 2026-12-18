@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SafeWork AI — Monitoramento inteligente</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2e;--panel2:#162338;--line:#26364d;--muted:#91a2b9;--text:#edf3fb;--green:#34d399;--amber:#fbbf24;--red:#fb7185;--blue:#60a5fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;font-weight:700}.app{display:flex;min-height:100vh}.sidebar{width:238px;background:#0e1828;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:26px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#16a34a,#0ea5e9);display:grid;place-items:center;font-weight:900;font-size:18px}.brand strong{font-size:16px}.brand small{display:block;color:var(--muted);font-size:11px}.nav-label{color:#71839d;font-size:10px;font-weight:800;letter-spacing:1.2px;padding:0 10px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav a{color:#aebdd0;text-decoration:none;padding:11px 12px;border-radius:9px}.nav a.active{background:#1b2b42;color:white}.nav a span{display:inline-block;width:23px}.side-bottom{margin-top:auto;border:1px solid var(--line);background:#121f32;border-radius:12px;padding:13px}.side-bottom small{color:var(--muted)}.main{flex:1;min-width:0;padding:28px 32px 40px;max-width:1600px;margin:auto;width:100%}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.eyebrow{color:#7f93ad;text-transform:uppercase;font-size:10px;letter-spacing:1.4px;font-weight:800}.top h1{font-size:25px;margin:5px 0}.top-right{display:flex;align-items:center;gap:12px}.live-pill{border:1px solid #245c4b;color:#7ce7bb;background:#103126;padding:7px 11px;border-radius:99px;font-size:11px;font-weight:800}.avatar{width:36px;height:36px;border-radius:50%;background:#263b57;display:grid;place-items:center;font-weight:800}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.metric,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}.metric{padding:17px 18px}.metric-head{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:27px;margin:10px 0 2px}.metric small{color:var(--muted);font-size:11px}.metric .icon{width:31px;height:31px;border-radius:9px;background:#1c3047;display:grid;place-items:center}.content{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.85fr);gap:16px}.card{padding:18px}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.card h2{font-size:14px;margin:0}.sub{color:var(--muted);font-size:11px;margin-top:4px}.tag{font-size:10px;font-weight:800;padding:5px 8px;border-radius:99px;background:#24344a;color:#b5c4d7}.tag.ok{background:#123629;color:#80e6b8}.tag.warn{background:#3c3017;color:#fcd477}.tag.bad{background:#48232e;color:#ffadbb}.camera-frame{background:#050a12;border:1px solid #26384f;border-radius:11px;aspect-ratio:16/9;position:relative;overflow:hidden;display:grid;place-items:center}video{width:100%;height:100%;object-fit:cover;display:none}.camera-placeholder{text-align:center;color:#8192a9;padding:20px}.camera-overlay{position:absolute;inset:0;pointer-events:none}.cam-tag,.cam-time{position:absolute;top:12px;background:#101b2bcc;border:1px solid #ffffff22;padding:6px 9px;border-radius:7px;font-size:10px}.cam-tag{left:12px}.cam-time{right:12px}.model-note{position:absolute;bottom:12px;left:12px;right:12px;background:#111c2ee8;border:1px solid #3b4b61;border-radius:8px;padding:9px 11px;color:#c5d2e2;font-size:11px;display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:var(--amber);flex:none}.controls{display:flex;gap:9px;align-items:center;margin-top:13px;flex-wrap:wrap}.primary{background:#16834e;color:white}.secondary{background:#21334b;color:#dbe7f5;border:1px solid #344a64}.danger{background:#45202b;color:#ffb4c0;border:1px solid #743746}.primary:disabled,.secondary:disabled{opacity:.45;cursor:not-allowed}.hint{color:var(--muted);font-size:11px;margin-left:auto}.right-stack{display:grid;gap:16px;align-content:start}.status-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #26364d;gap:10px}.status-row:last-child{border:0;padding-bottom:0}.status-left{display:flex;align-items:center;gap:10px}.status-symbol{width:30px;height:30px;border-radius:8px;background:#1d3047;display:grid;place-items:center}.status-row small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.progress{height:7px;background:#26364d;border-radius:99px;overflow:hidden;margin:8px 0 12px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#34d399);border-radius:99px;transition:width .2s}.event{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #26364d}.event:last-child{border:0}.event-icon{width:34px;height:34px;border-radius:9px;background:#3b2b19;display:grid;place-items:center}.event strong{font-size:12px}.event small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.event time{font-size:10px;color:var(--muted)}.setup{margin-bottom:16px}.setup input{width:100%;background:#0b1524;border:1px solid #34465f;border-radius:8px;padding:11px;color:white;outline:none}.setup input:focus{border-color:#60a5fa}.setup-actions{display:flex;gap:9px;margin-top:10px;flex-wrap:wrap}.help{color:var(--muted);font-size:11px;margin-top:9px}.prediction{padding:12px;background:#0c1726;border:1px solid #293b52;border-radius:10px;margin-top:12px}.prediction-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700}.pred-row{margin-top:10px}.pred-label{display:flex;justify-content:space-between;color:#c4d1e1;font-size:11px}.foot{color:#74869f;font-size:10px;margin-top:20px;text-align:center}
+@media(max-width:1050px){.sidebar{width:205px}.main{padding:23px 20px}.metrics{grid-template-columns:repeat(2,1fr)}.content{grid-template-columns:1fr}}@media(max-width:680px){.sidebar{display:none}.main{padding:20px 14px}.top h1{font-size:21px}.metrics{gap:9px}.metric{padding:13px}.metric strong{font-size:23px}.hint{width:100%;margin:2px 0}.card{padding:14px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">S</div><div><strong>SafeWork AI</strong><small>Inteligência em segurança</small></div></div>
+ <div><div class="nav-label">PLATAFORMA</div><nav class="nav"><a class="active" href="#"><span>▦</span>Visão geral</a><a href="#camera"><span>◉</span>Monitoramento</a><a href="#events"><span>⚑</span>Ocorrências</a><a href="#reports"><span>▤</span>Relatórios</a></nav></div>
+ <div><div class="nav-label">GESTÃO</div><nav class="nav"><a href="#"><span>⌂</span>Unidades</a><a href="#"><span>♙</span>Usuários</a><a href="#"><span>⚙</span>Configurações</a></nav></div>
+ <div class="side-bottom"><small>AMBIENTE DE DEMONSTRAÇÃO</small><div style="font-weight:700;margin-top:6px">Unidade Industrial 01</div><small>Modelo de IA configurável</small></div>
+</aside>
+<main class="main">
+<header class="top"><div><div class="eyebrow">MONITORAMENTO INDUSTRIAL</div><h1>Visão geral</h1></div><div class="top-right"><span class="live-pill">● SISTEMA ONLINE</span><div class="avatar">VP</div></div></header>
+<section class="metrics">
+ <div class="metric"><div class="metric-head"><span>Câmeras conectadas</span><span class="icon">◉</span></div><strong id="cameraCount">0/1</strong><small id="cameraMetric">Nenhuma câmera ativa</small></div>
+ <div class="metric"><div class="metric-head"><span>Análises nesta sessão</span><span class="icon">⌁</span></div><strong id="analysisCount">0</strong><small>Inferências realizadas pelo modelo</small></div>
+ <div class="metric"><div class="metric-head"><span>Alertas nesta sessão</span><span class="icon">⚑</span></div><strong id="alertCount">0</strong><small>Classificações que exigem revisão</small></div>
+ <div class="metric"><div class="metric-head"><span>Status do modelo</span><span class="icon">✓</span></div><strong id="modelMetric" style="font-size:19px">Desconectado</strong><small id="modelMetricSub">Carregue um modelo para iniciar</small></div>
+</section>
+<section class="card setup">
+ <div class="card-head"><div><h2>Conectar modelo de IA</h2><div class="sub">Cole a URL pública do modelo exportado pelo Teachable Machine.</div></div><span class="tag warn" id="modelBadge">MODELO NÃO CARREGADO</span></div>
+ <input id="modelUrl" placeholder="https://teachablemachine.withgoogle.com/models/SEU_ID/" autocomplete="url">
+ <div class="setup-actions"><button class="primary" id="loadModel">Carregar modelo</button><button class="secondary" id="startCamera" disabled>▶ Iniciar monitoramento</button><button class="secondary" id="stopCamera" disabled>■ Parar</button></div>
+ <div class="help">No Teachable Machine: Export Model → TensorFlow.js → copie o endereço do modelo hospedado. O endereço deve terminar com / ou apontar para a pasta que contém model.json e metadata.json.</div>
+ <div class="help">Este protótipo classifica o quadro inteiro. Ele não desenha caixas nem confirma a presença/ausência de EPI em cada pessoa individualmente.</div>
+</section>
+<section class="content">
+ <div>
+  <div class="card" id="camera">
+   <div class="card-head"><div><h2>Monitoramento ao vivo</h2><div class="sub">Câmera 01 · Área de produção</div></div><span class="tag" id="streamStatus">AGUARDANDO CÂMERA</span></div>
+   <div class="camera-frame"><video id="video" autoplay muted playsinline></video><div class="camera-placeholder" id="placeholder"><div style="font-size:34px;margin-bottom:10px">▣</div><strong>Conecte o modelo e inicie a câmera</strong><div class="sub">A IA analisará os frames do vídeo continuamente.</div></div><div class="camera-overlay"><div class="cam-tag">CAM 01 · ÁREA DE PRODUÇÃO</div><div class="cam-time" id="clock">--:--:--</div><div class="model-note"><span class="dot" id="statusDot"></span><span id="modelStatus">Aguardando modelo de IA e câmera.</span></div></div></div>
+   <div class="controls"><span class="hint" style="margin-left:0">Processamento local no navegador · 2 análises por segundo (aprox.)</span></div>
+  </div>
+  <div class="card" id="events" style="margin-top:16px"><div class="card-head"><div><h2>Alertas gerados nesta sessão</h2><div class="sub">Criados a partir das classificações do modelo conectado.</div></div><span class="tag" id="eventBadge">0 alertas</span></div><div id="eventList"><div class="sub">Nenhum alerta ainda. Carregue um modelo e inicie o monitoramento.</div></div></div>
+ </div>
+ <div class="right-stack">
+  <div class="card"><div class="card-head"><div><h2>Resultado da IA</h2><div class="sub">Classificação do frame mais recente</div></div><span class="tag" id="resultBadge">AGUARDANDO</span></div><div id="resultMain" style="font-size:14px;font-weight:750">Nenhuma análise realizada</div><div class="sub" id="resultSub" style="margin-top:5px">O resultado aparecerá após iniciar a câmera.</div><div class="prediction" id="predictions"><div class="sub">As probabilidades das classes aparecerão aqui.</div></div></div>
+  <div class="card"><div class="card-head"><div><h2>Como interpretar</h2></div></div><div class="status-row"><div class="status-left"><div class="status-symbol">①</div><div><strong>Treine as classes</strong><small>Ex.: Com capacete / Sem capacete</small></div></div></div><div class="status-row"><div class="status-left"><div class="status-symbol">②</div><div><strong>Use imagens variadas</strong><small>Ângulos, iluminação e distâncias</small></div></div></div><div class="status-row"><div class="status-left"><div class="status-symbol">③</div><div><strong>Valide falsos alertas</strong><small>Teste com imagens não usadas no treino</small></div></div></div></div>
+  <div class="card" id="reports"><div class="card-head"><div><h2>Limitação desta versão</h2></div></div><div class="sub" style="line-height:1.7;color:#c2cede">O Teachable Machine classifica a imagem inteira. Para identificar várias pessoas e verificar capacete/colete individualmente, a próxima etapa será integrar um detector de objetos treinado para EPIs. Os alertas são auxiliares e precisam de revisão humana.</div></div>
+ </div>
+</section>
+<div class="foot">SafeWork AI · Protótipo funcional de classificação em tempo real · Não utilizar como sistema de segurança certificado.</div>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);
+let model=null,stream=null,running=false,lastRun=0,analyses=0,alerts=0,lastAlertAt={},raf=0;
+const video=$('video');
+function setBadge(el,text,kind=''){el.textContent=text;el.className='tag '+kind}
+function now(){return new Date().toLocaleTimeString('pt-BR')}
+function normal(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function isRisk(label){
+ const s=normal(label);
+ return /(sem|ausente|falta|nao usa|nao utilizando|without|no helmet|no hardhat|no vest|no glasses|inadequad|irregular)/.test(s);
+}
+function isSafe(label){
+ const s=normal(label);
+ return /(com capacete|capacete correto|com colete|com oculos|epi completo|seguro|adequado|com epi|using helmet|with helmet|with vest)/.test(s);
+}
+async function loadModel(){
+ const raw=$('modelUrl').value.trim();
+ if(!raw){alert('Cole a URL do modelo exportado pelo Teachable Machine.');return}
+ const base=raw.endsWith('/')?raw:raw+'/';
+ $('loadModel').disabled=true;$('loadModel').textContent='Carregando...';
+ try{
+   if(!window.tmImage)throw new Error('Biblioteca TensorFlow.js / Teachable Machine não carregou. Verifique sua conexão com a internet.');
+   model=await tmImage.load(base+'model.json',base+'metadata.json');
+   $('startCamera').disabled=false;
+   setBadge($('modelBadge'),'MODELO CARREGADO','ok');
+   $('modelMetric').textContent='Carregado';$('modelMetricSub').textContent=model.getTotalClasses()+' classes disponíveis';
+   $('modelStatus').textContent='Modelo carregado. Inicie o monitoramento para analisar o vídeo.';
+   $('resultMain').textContent='Modelo pronto';$('resultSub').textContent='Classes: '+model.getTotalClasses();
+ }catch(e){model=null;setBadge($('modelBadge'),'FALHA AO CARREGAR','bad');alert('Não foi possível carregar o modelo. Confira a URL pública, se ela contém model.json e metadata.json, e tente novamente.\n\nDetalhe: '+e.message)}
+ finally{$('loadModel').disabled=false;$('loadModel').textContent='Carregar modelo'}
+}
+async function startCamera(){
+ if(!model){alert('Carregue um modelo antes de iniciar.');return}
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+  video.srcObject=stream;await video.play();video.style.display='block';$('placeholder').style.display='none';
+  running=true;$('startCamera').disabled=true;$('stopCamera').disabled=false;
+  $('cameraCount').textContent='1/1';$('cameraMetric').textContent='Webcam conectada';
+  setBadge($('streamStatus'),'TRANSMISSÃO ATIVA','ok');
+  $('modelStatus').textContent='IA analisando o vídeo em tempo real.';
+  $('statusDot').style.background='var(--green)';loop();
+ }catch(e){alert('Não foi possível acessar a câmera. Permita o acesso no navegador e tente novamente.\n'+e.message)}
+}
+function stopCamera(){
+ running=false;cancelAnimationFrame(raf);
+ if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+ video.srcObject=null;video.style.display='none';$('placeholder').style.display='grid';
+ $('startCamera').disabled=!model;$('stopCamera').disabled=true;
+ $('cameraCount').textContent='0/1';$('cameraMetric').textContent='Nenhuma câmera ativa';
+ setBadge($('streamStatus'),'AGUARDANDO CÂMERA');$('modelStatus').textContent='Monitoramento pausado.';$('statusDot').style.background='var(--amber)';
+}
+async function loop(){
+ if(!running)return;
+ const t=performance.now();
+ if(t-lastRun>500 && video.readyState>=2){
+  lastRun=t;
+  try{const predictions=await model.predict(video);renderPredictions(predictions)}catch(e){$('modelStatus').textContent='Erro durante a análise: '+e.message;stopCamera();return}
+ }
+ raf=requestAnimationFrame(loop);
+}
+function renderPredictions(preds){
+ analyses++;$('analysisCount').textContent=analyses.toLocaleString('pt-BR');
+ preds.sort((a,b)=>b.probability-a.probability);
+ const best=preds[0],risk=isRisk(best.className)&&best.probability>=0.75;
+ $('resultMain').textContent=best.className;
+ $('resultSub').textContent='Confiança do modelo: '+(best.probability*100).toFixed(1).replace('.',',')+'% · '+now();
+ setBadge($('resultBadge'),risk?'REVISÃO NECESSÁRIA':'CLASSIFICAÇÃO',''+(risk?'bad':(isSafe(best.className)&&best.probability>=.75?'ok':'warn')));
+ $('predictions').innerHTML=preds.map(p=>`<div class="pred-row"><div class="pred-label"><span>${escapeHtml(p.className)}</span><strong>${(p.probability*100).toFixed(1)}%</strong></div><div class="progress"><span style="width:${Math.max(0,Math.min(100,p.probability*100))}%"></span></div></div>`).join('');
+ if(risk){
+  const key=best.className;
+  if(!lastAlertAt[key]||Date.now()-lastAlertAt[key]>10000){lastAlertAt[key]=Date.now();addAlert(key,best.probability)}
+  $('modelStatus').textContent='Possível não conformidade identificada: '+best.className;
+  $('statusDot').style.background='var(--red)';
+ }else{$('modelStatus').textContent='Análise contínua ativa. Último resultado: '+best.className;$('statusDot').style.background='var(--green)'}
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addAlert(label,prob){
+ alerts++;$('alertCount').textContent=alerts.toLocaleString('pt-BR');$('eventBadge').textContent=alerts+' alertas';
+ const row=document.createElement('div');row.className='event';
+ row.innerHTML=`<div class="event-icon">⚠</div><div><strong>${escapeHtml(label)}</strong><small>Classificação IA · Confiança ${(prob*100).toFixed(1)}% · Revisão humana necessária</small></div><time>${now()}</time>`;
+ const list=$('eventList');if(list.querySelector('.sub'))list.innerHTML='';list.prepend(row);
+}
+$('loadModel').addEventListener('click',loadModel);
+$('startCamera').addEventListener('click',startCamera);
+$('stopCamera').addEventListener('click',stopCamera);
+setInterval(()=>$('clock').textContent=now(),1000);$('clock').textContent=now();
+</script>
+</body></html>
